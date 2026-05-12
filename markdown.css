@@ -1,0 +1,110 @@
+/*
+ * GitHub-flavoured Markdown preview styling for VS Code.
+ * Wired in via `markdown.styles` in .vscode/settings.json.
+ *
+ * Approximates github.com's primer-markdown rendering. Light/dark colours
+ * are sourced from GitHub's primer/primitives palette. Pair this with
+ * bierner.github-markdown-preview for alerts/emoji/checkboxes/footnotes
+ * markup support (this file styles them; the extension parses them).
+ */
+
+/* ---------- root + typography ---------- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans",
+        Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    font-size: 16px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    max-width: 1012px;
+    margin: 0 auto;
+    padding: 32px 44px;
+}
+
+pre code,
+pre tt {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: 0;
+    font-size: 100%;
+    white-space: pre;
+}
+
+
+/* ---------- fenced code syntax highlighting — GitLab "white" theme ----------
+ * Mirrors GitLab's default Rouge palette (lib/rouge/themes/github.rb)
+ * mapped onto highlight.js token classes used by VS Code's markdown
+ * preview. Reset descendants first so unmatched tokens fall back to
+ * the <pre>/<code> base colour instead of inheriting from this file's
+ * earlier inline-code red rule.
+ */
+pre, pre code {
+    color: inherit;
+}
+pre code [class*="hljs-"] {
+    color: inherit;
+}
+
+/* GitLab "white" palette — applied to all themes (light + dark identical).
+ * Extracted from GitLab's `.code.white` ruleset, cascade resolved per
+ * token to the final winning declaration. Rouge-only classes (.c, .k,
+ * .s, …) dropped since VS Code's preview emits highlight.js tokens. */
+
+/* `color` is !important on every rule below because VS Code's
+ * markdown preview ships its own highlight.js theme stylesheet that
+ * sets colours at the same specificity; without !important, source
+ * order between the two CSS files decides — and VS Code's wins.
+ * Non-colour properties (font-weight, font-style, text-decoration)
+ * stay non-important: the injected theme doesn't set them. */
+
+/* Block frame */
+pre                                 { background-color: #fff; color: #3a383f !important; }
+
+/* Comments / quotes */
+pre code .hljs-comment              { color: #998 !important; font-style: italic; }
+
+/* Keywords / language built-in variables — bold, no colour change */
+pre code .hljs-keyword,
+pre code .hljs-variable.language_   { font-weight: 600; }
+
+/* Strings, regexes, links */
+pre code .hljs-string               { color: #d14 !important; }
+pre code .hljs-regexp               { color: #009926 !important; }
+pre code .hljs-link                 { color: #d14 !important; text-decoration: underline; }
+
+/* Numbers + literals */
+pre code .hljs-number               { color: #099 !important; }
+pre code .hljs-literal              { color: #0086b3 !important; }
+
+/* Built-ins / class titles — final cascade winner in GitLab is the .nc rule */
+pre code .hljs-built_in,
+pre code .hljs-title.class_         { color: #458 !important; font-weight: 600; }
+
+/* Function titles */
+pre code .hljs-title,
+pre code .hljs-title.function_      { color: #900 !important; font-weight: 600; }
+
+/* Types */
+pre code .hljs-type                 { color: #458 !important; font-weight: 600; }
+
+/* Attributes / properties / bullets — teal */
+pre code .hljs-attr,
+pre code .hljs-property,
+pre code .hljs-bullet               { color: #008080 !important; }
+
+/* Symbols — teal + underlined (GitLab pairs .ss colour with .hljs-symbol underline) */
+pre code .hljs-symbol               { color: #008080 !important; text-decoration: underline; }
+
+/* Meta (preprocessor directives, e.g. shebang) */
+pre code .hljs-meta                 { color: #999 !important; font-weight: 600; }
+
+/* Section headings (markdown-in-markdown, etc.) */
+pre code .hljs-section              { color: purple !important; font-weight: 600; }
+
+/* Diff additions/deletions */
+pre code .hljs-deletion             { color: #050506 !important; background-color: #fdd; }
+pre code .hljs-addition             { color: #050506 !important; background-color: #dfd; }
+
+/* Emphasis / strong */
+pre code .hljs-emphasis             { font-style: italic; }
+pre code .hljs-strong               { font-weight: 600; }
